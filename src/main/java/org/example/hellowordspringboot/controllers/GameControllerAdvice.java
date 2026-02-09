@@ -2,6 +2,8 @@ package org.example.hellowordspringboot.controllers;
 
 import org.example.hellowordspringboot.dto.ErrorResponseDTO;
 import org.example.hellowordspringboot.exceptions.GameNotFoundException;
+import org.example.hellowordspringboot.exceptions.UsuarioNoAutentificado;
+import org.example.hellowordspringboot.exceptions.UsuarioNotFoundException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -35,6 +37,20 @@ public class GameControllerAdvice {
     @ExceptionHandler(Exception.class)
     public String handleGeneralError(Exception ex, Model model) {
         ErrorResponseDTO errorDTO = new ErrorResponseDTO("Error del Sistema", ex.getMessage(), 500);
+        model.addAttribute("errorData", errorDTO);
+        return "error";
+    }
+
+    @ExceptionHandler(UsuarioNotFoundException.class)
+    public String handleUsuarioNotFound(UsuarioNotFoundException ex, Model model){
+        ErrorResponseDTO errorDTO = new ErrorResponseDTO("No Encontrado", ex.getMessage(), 404);
+        model.addAttribute("errorData", errorDTO);
+        return "error";
+    }
+
+    @ExceptionHandler(UsuarioNoAutentificado.class)
+    public String handleUsuarioNoAutentificado(UsuarioNoAutentificado ex, Model model){
+        ErrorResponseDTO errorDTO = new ErrorResponseDTO("No Autentificado", ex.getMessage(), 401);
         model.addAttribute("errorData", errorDTO);
         return "error";
     }

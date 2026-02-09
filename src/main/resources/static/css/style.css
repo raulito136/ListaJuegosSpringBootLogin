@@ -327,3 +327,74 @@ main {
     color: #ffffff;
 }
 
+/* --- PAGINA LOGIN (ESPECIFICO) --- */
+
+/* Contenedor para centrar el formulario de login verticalmente */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 20px;
+}
+
+/* Estilo para los mensajes de error de autenticación */
+.error-msg {
+    color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #ff4444;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Ajuste adicional para que el título del login resalte */
+.login-titulo {
+    margin-bottom: 25px;
+    text-align: center;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Estilo para el enlace de "Volver" debajo del formulario */
+.login-footer-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.login-footer-link a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.login-footer-link a:hover {
+    color: #eee;
+}
+
+/* Botón de Cerrar Sesión (Logout) en el footer */
+.btn-logout {
+    background: transparent;
+    border: 1px solid #ff4444; /* Rojo para indicar salida */
+    color: #ff4444;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+}
+
+.btn-logout:hover {
+    background-color: #ff4444;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+}
+

@@ -1,7 +1,11 @@
 package org.example.hellowordspringboot.controllers;
 
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.example.hellowordspringboot.entity.Game;
 import org.example.hellowordspringboot.exceptions.GameNotFoundException;
+import org.example.hellowordspringboot.exceptions.UsuarioNotFoundException;
 import org.example.hellowordspringboot.services.GameService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -50,7 +54,9 @@ class WebController {
      * @return La plantilla "index" con la lista de juegos y plataformas disponibles.
      */
     @GetMapping("/")
-    public String index(@RequestParam(required = false) String platform, Model model) {
+    public String index(@RequestParam(required = false) String platform, Model model, HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+
         List<Game> filteredGames;
         List<String> platforms = gameService.obtenerPlataformas();
 
@@ -63,6 +69,10 @@ class WebController {
 
         model.addAttribute("games", filteredGames);
         model.addAttribute("platforms", platforms);
+        if (session!=null) {
+            model.addAttribute("logged", session.getAttribute("logged"));
+        }
+
         return "index";
     }
 
@@ -73,9 +83,14 @@ class WebController {
      * @return La plantilla "formulario".
      */
     @GetMapping("/formulario")
-    public String formulario(Model model, @ModelAttribute Game game){
-        model.addAttribute("platforms", gameService.obtenerPlataformas());
-        return "formulario";
+    public String formulario(Model model, @ModelAttribute Game game, HttpServletRequest request){
+        HttpSession session = request.getSession(false);
+        if (session!=null && Boolean.TRUE.equals(session.getAttribute("logged"))){
+            model.addAttribute("platforms", gameService.obtenerPlataformas());
+            return "formulario";
+        }else{
+            return "redirect:/formularioLogin";
+        }
     }
 
     /**
@@ -96,7 +111,13 @@ class WebController {
      * @return La plantilla "formulario" con los datos cargados o redirección si no existe.
      */
     @GetMapping("/juego/editar/{id}")
-    public String editarJuego(@PathVariable Integer id, Model model) {
+    public String editarJuego(@PathVariable Integer id, Model model, HttpServletRequest request) {
+
+        HttpSession session = request.getSession(false);
+        if (session == null || !Boolean.TRUE.equals(session.getAttribute("logged"))) {
+            return "redirect:/formularioLogin";
+        }
+
         Game game = gameService.findById(id).orElse(null);
 
         if (game == null) {
@@ -107,4 +128,38 @@ class WebController {
 
         return "formulario";
     }
+
+    @PostMapping("/login")
+    public String login(@RequestParam String usuario, @RequestParam String password, HttpServletRequest request){
+        if(usuario.equals("usuario") && password.equals("password") ){
+            HttpSession session=request.getSession(true);
+            session.setAttribute("logged", true);
+            session.setAttribute("user_id", usuario);
+            return "redirect:/";
+        }else{
+            return "redirect:/formularioLogin?error=true";
+        }
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        return "redirect:/";
+    }
+
+    @GetMapping("/formularioLogin")
+    public String mostrarLogin() {
+        return "formularioLogin";
+    }
+
+    //    @PostMapping("/session")
+//    public String writeToSession(@RequestParam String valor, HttpServletRequest request) {
+//        HttpSession session = request.getSession();
+//        session.setAttribute("logged", true);
+//        session.setAttribute("user_id", id);
+//        return "valor guardado";
+//    }
 }

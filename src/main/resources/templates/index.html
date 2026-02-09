@@ -45,8 +45,13 @@
     <a th:href="@{/formulario}" class="boton-flotante">Añadir Juego Nuevo</a>
     <footer class="firma">
         Realizado por Raul
+        <form th:if="${logged}" th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Cerrar Sesión</button>
+        </form>
+
+        <a th:unless="${logged}" th:href="@{/formularioLogin}" class="link-login">Iniciar Sesión</a>
     </footer>
-</main>
+</main>º
 
 </body>
 </html>
